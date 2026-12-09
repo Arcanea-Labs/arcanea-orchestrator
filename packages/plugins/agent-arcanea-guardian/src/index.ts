@@ -25,7 +25,7 @@ import type {
 } from "@composio/ao-core";
 
 import { buildGuardianPrompt, buildGuardianTag } from "./guardian-prompt.js";
-import { routeToGuardian, getAllGuardians, getGuardianByName, type RouteContext } from "./guardian-router.js";
+import { routeToGuardian, getGuardianByName, type RouteContext } from "./guardian-router.js";
 
 // Re-export for consumers
 export { buildGuardianPrompt, buildGuardianTag } from "./guardian-prompt.js";

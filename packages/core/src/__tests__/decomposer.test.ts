@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatLineage, formatSiblings, getLeaves, getSiblings, propagateStatus, type TaskNode } from "../decomposer";
+import { formatLineage, formatSiblings, getLeaves, getSiblings, propagateStatus, type TaskNode } from "../decomposer.js";
 
 describe("decomposer", () => {
   describe("formatLineage", () => {
