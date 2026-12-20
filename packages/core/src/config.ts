@@ -158,10 +158,10 @@ const ProjectConfigSchema = z.object({
   scm: SCMConfigSchema.optional(),
   symlinks: z.array(z.string()).optional(),
   postCreate: z.array(z.string()).optional(),
-  agentConfig: AgentSpecificConfigSchema.default({}),
+  agentConfig: AgentSpecificConfigSchema.prefault({}),
   orchestrator: RoleAgentConfigSchema,
   worker: RoleAgentConfigSchema,
-  reactions: z.record(ReactionConfigSchema.partial()).optional(),
+  reactions: z.record(z.string(), ReactionConfigSchema.partial()).optional(),
   agentRules: z.string().optional(),
   agentRulesFile: z.string().optional(),
   orchestratorRules: z.string().optional(),
@@ -186,16 +186,16 @@ const OrchestratorConfigSchema = z.object({
   terminalPort: z.number().optional(),
   directTerminalPort: z.number().optional(),
   readyThresholdMs: z.number().nonnegative().default(300_000),
-  defaults: DefaultPluginsSchema.default({}),
-  projects: z.record(ProjectConfigSchema),
-  notifiers: z.record(NotifierConfigSchema).default({}),
-  notificationRouting: z.record(z.array(z.string())).default({
+  defaults: DefaultPluginsSchema.prefault({}),
+  projects: z.record(z.string(), ProjectConfigSchema),
+  notifiers: z.record(z.string(), NotifierConfigSchema).default({}),
+  notificationRouting: z.record(z.string(), z.array(z.string())).default({
     urgent: ["desktop", "composio"],
     action: ["desktop", "composio"],
     warning: ["composio"],
     info: ["composio"],
   }),
-  reactions: z.record(ReactionConfigSchema).default({}),
+  reactions: z.record(z.string(), ReactionConfigSchema).default({}),
 });
 
 // =============================================================================
