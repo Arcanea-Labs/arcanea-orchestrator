@@ -22,7 +22,9 @@ if (!existsSync(nodePtyPath)) {
 console.log("🔧 Rebuilding node-pty from source...");
 
 try {
-  execSync("npx node-gyp rebuild", {
+  // Pin node-gyp 10 (matches Node 20's bundled node-gyp): the workspace's node-gyp 12 expects tar ^7
+  // while the pnpm override pins tar 8, which breaks node-gyp 12's node-headers extraction.
+  execSync("npx --yes node-gyp@10.3.1 rebuild", {
     cwd: nodePtyPath,
     stdio: "inherit",
   });
@@ -31,7 +33,7 @@ try {
   console.warn("⚠️  node-pty rebuild failed (non-critical)");
   console.warn("   DirectTerminal may not work correctly");
   console.warn(
-    "   Run manually: cd node_modules/.pnpm/node-pty@1.1.0/node_modules/node-pty && npx node-gyp rebuild",
+    "   Run manually: cd node_modules/.pnpm/node-pty@1.1.0/node_modules/node-pty && npx --yes node-gyp@10.3.1 rebuild",
   );
   // Don't fail the install - node-pty rebuild failure is non-critical
   process.exit(0);
